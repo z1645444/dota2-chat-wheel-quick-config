@@ -1,16 +1,27 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "title": "Dota 2 Chat Wheel items (standard free phrases)",
   "scope": "Chat Wheel 1 and Chat Wheel 2, the two customizable non-hero wheels",
   "appliesTo": "Any account, including new accounts with no Dota Plus, no Battle Pass, and no games played",
+  "supportedLocales": [
+    "en",
+    "zh"
+  ],
+  "plannedLocales": [
+    "ru"
+  ],
   "wheels": 2,
   "slotsPerWheel": 8,
   "totalItems": 87,
   "functionalItems": 84,
-  "legacyItemIds": [39, 40, 44],
+  "legacyItemIds": [
+    39,
+    40,
+    44
+  ],
   "consoleCommand": "chatwheel_say <id>",
-  "slotConvars": "chat_wheel_phrase_0 .. chat_wheel_phrase_15 (0-7 = wheel 1, 8-15 = wheel 2; wheel assignment inferred from convar ordering and defaults)",
-  "displayNote": "Phrase text is localized by the game client; the phrase field is the English source string.",
+  "slotConvars": "chat_wheel_phrase_0 .. chat_wheel_phrase_15 (0-7 = wheel 1, 8-15 = wheel 2; verified clockwise from right 3:00: 0/8=right, 1/9=lower-right, 2/10=bottom, 3/11=lower-left, 4/12=left, 5/13=upper-left, 6/14=top, 7/15=upper-right)",
+  "displayNote": "Phrase text is localized by the game client. phrase/phraseZh/labelZh are verified against official Valve localization files (dota_english.txt & dota_schinese.txt); phraseRu/labelRu are reserved (null) for future Russian localization.",
   "notIncluded": [
     "Chat wheel sound effects (Dota Plus, shards)",
     "Emoticons (Dota Plus, emoticon packs, hero items, team bundles)",
@@ -22,7 +33,9 @@
     "https://liquipedia.net/dota2/Chat_Wheel",
     "https://liquipedia.net/dota2/Chat_Wheel/Dota_Plus",
     "https://www.dota2.com/plus",
-    "https://blast.tv/dota/news/how-to-use-chat-wheel-lines-and-chat-wheel-voice-lines-in-dota2"
+    "https://blast.tv/dota/news/how-to-use-chat-wheel-lines-and-chat-wheel-voice-lines-in-dota2",
+    "https://github.com/dotabuff/d2vpkr/blob/master/dota/scripts/chat_wheel.txt",
+    "https://github.com/dotabuff/d2vpkr/blob/master/dota/resource/localization/dota_schinese.txt"
   ],
   "updatedAt": "2026-12-01",
   "categories": [
@@ -31,36 +44,192 @@
       "name": "Positioning",
       "nameZh": "走位",
       "items": [
-        { "id": 1, "phrase": "Careful!" },
-        { "id": 2, "phrase": "Get Back!" },
-        { "id": 4, "phrase": "Stun now!" },
-        { "id": 6, "phrase": "Push now" },
-        { "id": 12, "phrase": "Go!" },
-        { "id": 13, "phrase": "Initiate!" },
-        { "id": 14, "phrase": "Follow me" },
-        { "id": 15, "phrase": "Group up" },
-        { "id": 16, "phrase": "Spread out" },
-        { "id": 17, "phrase": "Split up and farm" },
-        { "id": 18, "phrase": "Attack now!" },
-        { "id": 19, "phrase": "Be right back" },
-        { "id": 20, "phrase": "Dive!" },
-        { "id": 21, "phrase": "On my way" },
-        { "id": 22, "phrase": "Get ready" },
-        { "id": 23, "phrase": "Bait" }
-      ]
+        {
+          "id": 1,
+          "phrase": "Careful!",
+          "phraseZh": "小心！",
+          "labelZh": "小心",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 2,
+          "phrase": "Get Back!",
+          "phraseZh": "撤退！",
+          "labelZh": "撤退",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 4,
+          "phrase": "Stun now!",
+          "phraseZh": "上去控他！",
+          "labelZh": "上去控",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 6,
+          "phrase": "Push now",
+          "phraseZh": "赶快推",
+          "labelZh": "推进",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 12,
+          "phrase": "Go!",
+          "phraseZh": "上啊！",
+          "labelZh": "上！",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 13,
+          "phrase": "Initiate!",
+          "phraseZh": "快先手！",
+          "labelZh": "快先手！",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 14,
+          "phrase": "Follow me",
+          "phraseZh": "跟着我",
+          "labelZh": "跟着我",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 15,
+          "phrase": "Group up",
+          "phraseZh": "别走散了",
+          "labelZh": "别走散",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 16,
+          "phrase": "Spread out",
+          "phraseZh": "站位要分散",
+          "labelZh": "站位要分散",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 17,
+          "phrase": "Split up and farm",
+          "phraseZh": "我们分头打钱",
+          "labelZh": "分头打钱去",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 18,
+          "phrase": "Attack now!",
+          "phraseZh": "现在上啊！",
+          "labelZh": "现在攻击！",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 19,
+          "phrase": "Be right back",
+          "phraseZh": "我马上回来",
+          "labelZh": "马上回来",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 20,
+          "phrase": "Dive!",
+          "phraseZh": "快冲进去！",
+          "labelZh": "快冲！",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 21,
+          "phrase": "On my way",
+          "phraseZh": "我马上就到",
+          "labelZh": "我马上到",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 22,
+          "phrase": "Get ready",
+          "phraseZh": "快准备好",
+          "labelZh": "快准备好",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 23,
+          "phrase": "Bait",
+          "phraseZh": "上去卖",
+          "labelZh": "上去卖",
+          "phraseRu": null,
+          "labelRu": null
+        }
+      ],
+      "nameRu": null
     },
     {
       "id": "status",
       "name": "Status",
       "nameZh": "状态",
       "items": [
-        { "id": 5, "phrase": "Help!" },
-        { "id": 24, "phrase": "Heal" },
-        { "id": 25, "phrase": "Mana" },
-        { "id": 26, "phrase": "Out of mana" },
-        { "id": 27, "phrase": "Skills on cooldown" },
-        { "id": 28, "phrase": "Ultimate ready" }
-      ]
+        {
+          "id": 5,
+          "phrase": "Help!",
+          "phraseZh": "帮帮我！",
+          "labelZh": "来帮我",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 24,
+          "phrase": "Heal",
+          "phraseZh": "快加血",
+          "labelZh": "快加血",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 25,
+          "phrase": "Mana",
+          "phraseZh": "快加魔",
+          "labelZh": "快加魔",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 26,
+          "phrase": "Out of mana",
+          "phraseZh": "我没魔了",
+          "labelZh": "没魔了",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 27,
+          "phrase": "Skills on cooldown",
+          "phraseZh": "技能还在冷却",
+          "labelZh": "冷却中",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 28,
+          "phrase": "Ultimate ready",
+          "phraseZh": "大招已经好了",
+          "labelZh": "大招好了",
+          "phraseRu": null,
+          "labelRu": null
+        }
+      ],
+      "nameRu": null
     },
     {
       "id": "enemy",
@@ -70,152 +239,577 @@
         {
           "id": 8,
           "phrase": "Missing!",
+          "phraseZh": "人不见了！",
+          "labelZh": "人不见了",
+          "phraseRu": null,
+          "labelRu": null,
           "note": "Message adapts to the lane you are in; triggers a hero voice line."
         },
         {
           "id": 9,
           "phrase": "Missing top!",
+          "phraseZh": "上路不见了！",
+          "labelZh": "上路不见了",
+          "phraseRu": null,
+          "labelRu": null,
           "note": "Lane-specific variant; does not trigger a hero voice line."
         },
         {
           "id": 10,
           "phrase": "Missing mid!",
+          "phraseZh": "中路不见了！",
+          "labelZh": "中路不见了",
+          "phraseRu": null,
+          "labelRu": null,
           "note": "Lane-specific variant; does not trigger a hero voice line."
         },
         {
           "id": 11,
           "phrase": "Missing bottom!",
+          "phraseZh": "下路不见了！",
+          "labelZh": "下路不见了",
+          "phraseRu": null,
+          "labelRu": null,
           "note": "Lane-specific variant; does not trigger a hero voice line."
         },
-        { "id": 29, "phrase": "Enemy returned" },
-        { "id": 30, "phrase": "All enemy heroes missing!" },
-        { "id": 31, "phrase": "Enemy incoming!" },
-        { "id": 32, "phrase": "Invisible enemy nearby!" },
-        { "id": 33, "phrase": "Enemy has rune" },
-        { "id": 78, "phrase": "I'm retreating" }
-      ]
+        {
+          "id": 29,
+          "phrase": "Enemy returned",
+          "phraseZh": "敌人回来了",
+          "labelZh": "敌人回来了",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 30,
+          "phrase": "All enemy heroes missing!",
+          "phraseZh": "敌方英雄全都不见了！",
+          "labelZh": "全体失踪",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 31,
+          "phrase": "Enemy incoming!",
+          "phraseZh": "敌人快来了！",
+          "labelZh": "敌人要来了",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 32,
+          "phrase": "Invisible enemy nearby!",
+          "phraseZh": "附近有隐身敌人！",
+          "labelZh": "附近有隐身敌人",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 33,
+          "phrase": "Enemy has rune",
+          "phraseZh": "敌人拿到符了",
+          "labelZh": "敌人拿到符了",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 78,
+          "phrase": "I'm retreating",
+          "phraseZh": "我要撤了，你别乱上",
+          "labelZh": "我要撤了",
+          "phraseRu": null,
+          "labelRu": null
+        }
+      ],
+      "nameRu": null
     },
     {
       "id": "lane",
       "name": "Lane",
       "nameZh": "分路",
       "items": [
-        { "id": 34, "phrase": "Split push" },
-        { "id": 35, "phrase": "Coming to gank" },
-        { "id": 36, "phrase": "Requesting a gank" },
-        { "id": 37, "phrase": "Fight under the tower" },
-        { "id": 38, "phrase": "Deny the tower!" },
-        { "id": 81, "phrase": "Destroy the tower, then get back" },
-        { "id": 82, "phrase": "Destroy the barracks, then get back" }
-      ]
+        {
+          "id": 34,
+          "phrase": "Split push",
+          "phraseZh": "我们分头带线",
+          "labelZh": "分开推进",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 35,
+          "phrase": "Coming to gank",
+          "phraseZh": "我来抓人了",
+          "labelZh": "我来抓人了",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 36,
+          "phrase": "Requesting a gank",
+          "phraseZh": "需要gank",
+          "labelZh": "需要gank",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 37,
+          "phrase": "Fight under the tower",
+          "phraseZh": "引到塔下再杀",
+          "labelZh": "塔下强杀",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 38,
+          "phrase": "Deny the tower!",
+          "phraseZh": "快反补防御塔！",
+          "labelZh": "快反补塔",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 81,
+          "phrase": "Destroy the tower, then get back",
+          "phraseZh": "拿了塔就果断走，别浪",
+          "labelZh": "推完塔就撤",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 82,
+          "phrase": "Destroy the barracks, then get back",
+          "phraseZh": "拿了兵营就果断走，别浪",
+          "labelZh": "推掉兵营就撤",
+          "phraseRu": null,
+          "labelRu": null
+        }
+      ],
+      "nameRu": null
     },
     {
       "id": "items",
       "name": "Items",
       "nameZh": "装备",
       "items": [
-        { "id": 3, "phrase": "We need wards." },
+        {
+          "id": 3,
+          "phrase": "We need wards.",
+          "phraseZh": "我们需要眼。",
+          "labelZh": "需要眼",
+          "phraseRu": null,
+          "labelRu": null
+        },
         {
           "id": 39,
           "phrase": "Buy a courier please",
+          "phraseZh": "求好心人买个信使",
+          "labelZh": "快买信使",
+          "phraseRu": null,
+          "labelRu": null,
           "note": "Legacy phrase; no longer functional."
         },
         {
           "id": 40,
           "phrase": "Can anyone upgrade the courier?",
+          "phraseZh": "有没有好心人升级信使啊？",
+          "labelZh": "快升级信使",
+          "phraseRu": null,
+          "labelRu": null,
           "note": "Legacy phrase; no longer functional."
         },
-        { "id": 41, "phrase": "We need detection" },
-        { "id": 42, "phrase": "They have detection" },
-        { "id": 43, "phrase": "Buy a Town Portal Scroll" },
+        {
+          "id": 41,
+          "phrase": "We need detection",
+          "phraseZh": "我们需要反隐道具",
+          "labelZh": "需要反隐物品",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 42,
+          "phrase": "They have detection",
+          "phraseZh": "他们有反隐道具，别乱上",
+          "labelZh": "他们有反隐物品",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 43,
+          "phrase": "Buy a Town Portal Scroll",
+          "phraseZh": "快去买回城卷轴",
+          "labelZh": "快买回城",
+          "phraseRu": null,
+          "labelRu": null
+        },
         {
           "id": 44,
           "phrase": "Re-use courier",
+          "phraseZh": "再用下信使",
+          "labelZh": "再用下信使",
+          "phraseRu": null,
+          "labelRu": null,
           "note": "Legacy phrase; no longer functional."
         },
-        { "id": 45, "phrase": "Deward please" },
-        { "id": 46, "phrase": "Building Mekansm" },
-        { "id": 47, "phrase": "Building Pipe of Insight" },
-        { "id": 59, "phrase": "Let's smoke gank!" },
-        { "id": 77, "phrase": "What should I buy?" },
-        { "id": 83, "phrase": "Ward the bottom rune" },
-        { "id": 84, "phrase": "Ward the top rune" }
-      ]
+        {
+          "id": 45,
+          "phrase": "Deward please",
+          "phraseZh": "来人反眼",
+          "labelZh": "反眼",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 46,
+          "phrase": "Building Mekansm",
+          "phraseZh": "我在做梅肯",
+          "labelZh": "我在做梅肯",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 47,
+          "phrase": "Building Pipe of Insight",
+          "phraseZh": "我在做笛子",
+          "labelZh": "我在做笛子",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 59,
+          "phrase": "Let's smoke gank!",
+          "phraseZh": "我们来开雾去抓人！",
+          "labelZh": "来开雾抓人！",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 77,
+          "phrase": "What should I buy?",
+          "phraseZh": "请教一下，我该出什么？",
+          "labelZh": "我该出什么装备？",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 83,
+          "phrase": "Ward the bottom rune",
+          "phraseZh": "帮忙给下河道符点插眼，谢谢！",
+          "labelZh": "给下路符点插眼",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 84,
+          "phrase": "Ward the top rune",
+          "phraseZh": "帮忙给上河道符点插眼，谢谢！",
+          "labelZh": "给上路符点插眼",
+          "phraseRu": null,
+          "labelRu": null
+        }
+      ],
+      "nameRu": null
     },
     {
       "id": "neutrals",
       "name": "Neutrals",
       "nameZh": "野怪",
       "items": [
-        { "id": 48, "phrase": "Stack and pull please" },
-        { "id": 49, "phrase": "Pull creeps please" },
-        { "id": 50, "phrase": "Pulling creeps" },
-        { "id": 51, "phrase": "Stack neutrals" },
-        { "id": 52, "phrase": "Jungling" },
-        { "id": 53, "phrase": "Roshan" }
-      ]
+        {
+          "id": 48,
+          "phrase": "Stack and pull please",
+          "phraseZh": "帮忙拉下双野，谢谢",
+          "labelZh": "先堆野再拉",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 49,
+          "phrase": "Pull creeps please",
+          "phraseZh": "帮忙拉下野，谢谢",
+          "labelZh": "请拉野",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 50,
+          "phrase": "Pulling creeps",
+          "phraseZh": "我去拉野了",
+          "labelZh": "我去拉野",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 51,
+          "phrase": "Stack neutrals",
+          "phraseZh": "帮忙拉下大野，谢谢",
+          "labelZh": "我要堆野",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 52,
+          "phrase": "Jungling",
+          "phraseZh": "我在打野",
+          "labelZh": "我在打野",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 53,
+          "phrase": "Roshan",
+          "phraseZh": "肉山",
+          "labelZh": "肉山",
+          "phraseRu": null,
+          "labelRu": null
+        }
+      ],
+      "nameRu": null
     },
     {
       "id": "misc",
       "name": "Misc",
       "nameZh": "其他",
       "items": [
-        { "id": 0, "phrase": "Okay." },
-        { "id": 54, "phrase": "Affirmative" },
-        { "id": 231, "phrase": "Negative" },
-        { "id": 55, "phrase": "Wait" },
-        { "id": 232, "phrase": "Not Yet" },
-        { "id": 56, "phrase": "Pause please!" },
+        {
+          "id": 0,
+          "phrase": "Okay.",
+          "phraseZh": "好的。",
+          "labelZh": "好的",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 54,
+          "phrase": "Affirmative",
+          "phraseZh": "没问题",
+          "labelZh": "没问题",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 231,
+          "phrase": "Negative",
+          "phraseZh": "不行",
+          "labelZh": "不行",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 55,
+          "phrase": "Wait",
+          "phraseZh": "等等",
+          "labelZh": "等等",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 232,
+          "phrase": "Not Yet",
+          "phraseZh": "尚未就绪",
+          "labelZh": "尚未就绪",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 56,
+          "phrase": "Pause please!",
+          "phraseZh": "快按暂停！",
+          "labelZh": "暂停",
+          "phraseRu": null,
+          "labelRu": null
+        },
         {
           "id": 57,
           "phrase": "Current Game Time",
+          "phraseZh": "当前游戏时间",
+          "labelZh": "现在时间",
+          "phraseRu": null,
+          "labelRu": null,
           "note": "Dynamic message; also available via Alt+click on the game clock."
         },
-        { "id": 58, "phrase": "Check runes please" },
-        { "id": 85, "phrase": "Zeus Ult Now!" },
+        {
+          "id": 58,
+          "phrase": "Check runes please",
+          "phraseZh": "帮忙看下符",
+          "labelZh": "去看符",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 85,
+          "phrase": "Zeus Ult Now!",
+          "phraseZh": "他要残血逃了，宙斯快放大！",
+          "labelZh": "宙斯快放大",
+          "phraseRu": null,
+          "labelRu": null
+        },
         {
           "id": 111,
           "phrase": "Day/Night Cycle",
+          "phraseZh": "白昼/夜晚循环",
+          "labelZh": "白昼/夜晚循环",
+          "phraseRu": null,
+          "labelRu": null,
           "note": "Menu label; outputs \"It is currently Daytime/Night (MM:SS remaining)\". Also available via Ctrl+Alt+click on the game clock."
         }
-      ]
+      ],
+      "nameRu": null
     },
     {
       "id": "flavor",
       "name": "Flavor",
-      "nameZh": "想法",
+      "nameZh": "情感",
       "items": [
-        { "id": 7, "phrase": "Well played!" },
-        { "id": 60, "phrase": "Good luck, have fun" },
-        { "id": 61, "phrase": "Nice" },
+        {
+          "id": 7,
+          "phrase": "Well played!",
+          "phraseZh": "漂亮！",
+          "labelZh": "漂亮",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 60,
+          "phrase": "Good luck, have fun",
+          "phraseZh": "祝大伙好运，玩的开心",
+          "labelZh": "祝你好运",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 61,
+          "phrase": "Nice",
+          "phraseZh": "漂亮",
+          "labelZh": "很好",
+          "phraseRu": null,
+          "labelRu": null
+        },
         {
           "id": 62,
           "phrase": "Thanks!",
+          "phraseZh": "谢谢！",
+          "labelZh": "谢谢",
+          "phraseRu": null,
+          "labelRu": null,
           "note": "Triggers hero voice lines."
         },
-        { "id": 63, "phrase": "Sorry" },
-        { "id": 64, "phrase": "Don't give up!" },
-        { "id": 65, "phrase": "That just happened" },
-        { "id": 66, "phrase": "Game is hard" },
-        { "id": 67, "phrase": "New meta" },
-        { "id": 68, "phrase": "My bad" },
-        { "id": 69, "phrase": "I immediately regret my decision" },
-        { "id": 70, "phrase": "Relax, you're doing fine" },
-        { "id": 73, "phrase": "Good game" },
-        { "id": 74, "phrase": "Good game, well played" },
+        {
+          "id": 63,
+          "phrase": "Sorry",
+          "phraseZh": "不好意思",
+          "labelZh": "对不起",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 64,
+          "phrase": "Don't give up!",
+          "phraseZh": "别放弃！",
+          "labelZh": "别放弃",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 65,
+          "phrase": "That just happened",
+          "phraseZh": "是不是亮瞎了",
+          "labelZh": "是不是亮瞎了",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 66,
+          "phrase": "Game is hard",
+          "phraseZh": "这游戏好难玩",
+          "labelZh": "这游戏太难玩",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 67,
+          "phrase": "New meta",
+          "phraseZh": "路子好野啊",
+          "labelZh": "野路子",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 68,
+          "phrase": "My bad",
+          "phraseZh": "我的错",
+          "labelZh": "我的错",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 69,
+          "phrase": "I immediately regret my decision",
+          "phraseZh": "我刚放出来就后悔了",
+          "labelZh": "我后悔了",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 70,
+          "phrase": "Relax, you're doing fine",
+          "phraseZh": "别紧张，你这样没事",
+          "labelZh": "别激动",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 73,
+          "phrase": "Good game",
+          "phraseZh": "相当精彩的比赛",
+          "labelZh": "GG",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 74,
+          "phrase": "Good game, well played",
+          "phraseZh": "技不如人，甘拜下风",
+          "labelZh": "GGWP",
+          "phraseRu": null,
+          "labelRu": null
+        },
         {
           "id": 75,
           "phrase": "(All) Good game",
+          "phraseZh": "（所有人）相当精彩的比赛",
+          "labelZh": "（所有人）GG",
+          "phraseRu": null,
+          "labelRu": null,
           "note": "Sent to all chat; triggers the forfeit option in a private lobby."
         },
         {
           "id": 76,
           "phrase": "(All) Good game, well played",
+          "phraseZh": "（所有人）技不如人，甘拜下风",
+          "labelZh": "（所有人）GGWP",
+          "phraseRu": null,
+          "labelRu": null,
           "note": "Sent to all chat; triggers the forfeit option in a private lobby."
         },
-        { "id": 79, "phrase": "Space created" },
-        { "id": 80, "phrase": "Whoops" }
-      ]
+        {
+          "id": 79,
+          "phrase": "Space created",
+          "phraseZh": "这下拉扯出一点空间了",
+          "labelZh": "能缓一缓了",
+          "phraseRu": null,
+          "labelRu": null
+        },
+        {
+          "id": 80,
+          "phrase": "Whoops",
+          "phraseZh": "哎呀我的锅",
+          "labelZh": "我的锅",
+          "phraseRu": null,
+          "labelRu": null
+        }
+      ],
+      "nameRu": null
     }
   ]
 }
