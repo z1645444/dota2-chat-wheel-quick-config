@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "title": "Dota 2 Chat Wheel items (standard free phrases)",
+  "scope": "Chat Wheel 1 and Chat Wheel 2, the two customizable non-hero wheels",
+  "appliesTo": "Any account, including new accounts with no Dota Plus, no Battle Pass, and no games played",
+  "wheels": 2,
+  "slotsPerWheel": 8,
+  "totalItems": 87,
+  "functionalItems": 84,
+  "legacyItemIds": [39, 40, 44],
+  "consoleCommand": "chatwheel_say <id>",
+  "slotConvars": "chat_wheel_phrase_0 .. chat_wheel_phrase_15 (0-7 = wheel 1, 8-15 = wheel 2; wheel assignment inferred from convar ordering and defaults)",
+  "displayNote": "Phrase text is localized by the game client; the phrase field is the English source string.",
+  "notIncluded": [
+    "Chat wheel sound effects (Dota Plus, shards)",
+    "Emoticons (Dota Plus, emoticon packs, hero items, team bundles)",
+    "Sprays (events, Battle Pass, team bundles, guild rewards)",
+    "Hero voice lines / Hero Chat Wheel (separate wheel, first game per hero plus hero levels)",
+    "Battle Pass caster packs and event voice lines (chatwheel_say 86-110 and 400xxx ids)"
+  ],
+  "sources": [
+    "https://liquipedia.net/dota2/Chat_Wheel",
+    "https://liquipedia.net/dota2/Chat_Wheel/Dota_Plus",
+    "https://www.dota2.com/plus",
+    "https://blast.tv/dota/news/how-to-use-chat-wheel-lines-and-chat-wheel-voice-lines-in-dota2"
+  ],
+  "updatedAt": "2026-12-01",
+  "categories": [
+    {
+      "id": "positioning",
+      "name": "Positioning",
+      "nameZh": "走位",
+      "items": [
+        { "id": 1, "phrase": "Careful!" },
+        { "id": 2, "phrase": "Get Back!" },
+        { "id": 4, "phrase": "Stun now!" },
+        { "id": 6, "phrase": "Push now" },
+        { "id": 12, "phrase": "Go!" },
+        { "id": 13, "phrase": "Initiate!" },
+        { "id": 14, "phrase": "Follow me" },
+        { "id": 15, "phrase": "Group up" },
+        { "id": 16, "phrase": "Spread out" },
+        { "id": 17, "phrase": "Split up and farm" },
+        { "id": 18, "phrase": "Attack now!" },
+        { "id": 19, "phrase": "Be right back" },
+        { "id": 20, "phrase": "Dive!" },
+        { "id": 21, "phrase": "On my way" },
+        { "id": 22, "phrase": "Get ready" },
+        { "id": 23, "phrase": "Bait" }
+      ]
+    },
+    {
+      "id": "status",
+      "name": "Status",
+      "nameZh": "状态",
+      "items": [
+        { "id": 5, "phrase": "Help!" },
+        { "id": 24, "phrase": "Heal" },
+        { "id": 25, "phrase": "Mana" },
+        { "id": 26, "phrase": "Out of mana" },
+        { "id": 27, "phrase": "Skills on cooldown" },
+        { "id": 28, "phrase": "Ultimate ready" }
+      ]
+    },
+    {
+      "id": "enemy",
+      "name": "Enemy",
+      "nameZh": "敌人",
+      "items": [
+        {
+          "id": 8,
+          "phrase": "Missing!",
+          "note": "Message adapts to the lane you are in; triggers a hero voice line."
+        },
+        {
+          "id": 9,
+          "phrase": "Missing top!",
+          "note": "Lane-specific variant; does not trigger a hero voice line."
+        },
+        {
+          "id": 10,
+          "phrase": "Missing mid!",
+          "note": "Lane-specific variant; does not trigger a hero voice line."
+        },
+        {
+          "id": 11,
+          "phrase": "Missing bottom!",
+          "note": "Lane-specific variant; does not trigger a hero voice line."
+        },
+        { "id": 29, "phrase": "Enemy returned" },
+        { "id": 30, "phrase": "All enemy heroes missing!" },
+        { "id": 31, "phrase": "Enemy incoming!" },
+        { "id": 32, "phrase": "Invisible enemy nearby!" },
+        { "id": 33, "phrase": "Enemy has rune" },
+        { "id": 78, "phrase": "I'm retreating" }
+      ]
+    },
+    {
+      "id": "lane",
+      "name": "Lane",
+      "nameZh": "分路",
+      "items": [
+        { "id": 34, "phrase": "Split push" },
+        { "id": 35, "phrase": "Coming to gank" },
+        { "id": 36, "phrase": "Requesting a gank" },
+        { "id": 37, "phrase": "Fight under the tower" },
+        { "id": 38, "phrase": "Deny the tower!" },
+        { "id": 81, "phrase": "Destroy the tower, then get back" },
+        { "id": 82, "phrase": "Destroy the barracks, then get back" }
+      ]
+    },
+    {
+      "id": "items",
+      "name": "Items",
+      "nameZh": "装备",
+      "items": [
+        { "id": 3, "phrase": "We need wards." },
+        {
+          "id": 39,
+          "phrase": "Buy a courier please",
+          "note": "Legacy phrase; no longer functional."
+        },
+        {
+          "id": 40,
+          "phrase": "Can anyone upgrade the courier?",
+          "note": "Legacy phrase; no longer functional."
+        },
+        { "id": 41, "phrase": "We need detection" },
+        { "id": 42, "phrase": "They have detection" },
+        { "id": 43, "phrase": "Buy a Town Portal Scroll" },
+        {
+          "id": 44,
+          "phrase": "Re-use courier",
+          "note": "Legacy phrase; no longer functional."
+        },
+        { "id": 45, "phrase": "Deward please" },
+        { "id": 46, "phrase": "Building Mekansm" },
+        { "id": 47, "phrase": "Building Pipe of Insight" },
+        { "id": 59, "phrase": "Let's smoke gank!" },
+        { "id": 77, "phrase": "What should I buy?" },
+        { "id": 83, "phrase": "Ward the bottom rune" },
+        { "id": 84, "phrase": "Ward the top rune" }
+      ]
+    },
+    {
+      "id": "neutrals",
+      "name": "Neutrals",
+      "nameZh": "野怪",
+      "items": [
+        { "id": 48, "phrase": "Stack and pull please" },
+        { "id": 49, "phrase": "Pull creeps please" },
+        { "id": 50, "phrase": "Pulling creeps" },
+        { "id": 51, "phrase": "Stack neutrals" },
+        { "id": 52, "phrase": "Jungling" },
+        { "id": 53, "phrase": "Roshan" }
+      ]
+    },
+    {
+      "id": "misc",
+      "name": "Misc",
+      "nameZh": "其他",
+      "items": [
+        { "id": 0, "phrase": "Okay." },
+        { "id": 54, "phrase": "Affirmative" },
+        { "id": 231, "phrase": "Negative" },
+        { "id": 55, "phrase": "Wait" },
+        { "id": 232, "phrase": "Not Yet" },
+        { "id": 56, "phrase": "Pause please!" },
+        {
+          "id": 57,
+          "phrase": "Current Game Time",
+          "note": "Dynamic message; also available via Alt+click on the game clock."
+        },
+        { "id": 58, "phrase": "Check runes please" },
+        { "id": 85, "phrase": "Zeus Ult Now!" },
+        {
+          "id": 111,
+          "phrase": "Day/Night Cycle",
+          "note": "Menu label; outputs \"It is currently Daytime/Night (MM:SS remaining)\". Also available via Ctrl+Alt+click on the game clock."
+        }
+      ]
+    },
+    {
+      "id": "flavor",
+      "name": "Flavor",
+      "nameZh": "想法",
+      "items": [
+        { "id": 7, "phrase": "Well played!" },
+        { "id": 60, "phrase": "Good luck, have fun" },
+        { "id": 61, "phrase": "Nice" },
+        {
+          "id": 62,
+          "phrase": "Thanks!",
+          "note": "Triggers hero voice lines."
+        },
+        { "id": 63, "phrase": "Sorry" },
+        { "id": 64, "phrase": "Don't give up!" },
+        { "id": 65, "phrase": "That just happened" },
+        { "id": 66, "phrase": "Game is hard" },
+        { "id": 67, "phrase": "New meta" },
+        { "id": 68, "phrase": "My bad" },
+        { "id": 69, "phrase": "I immediately regret my decision" },
+        { "id": 70, "phrase": "Relax, you're doing fine" },
+        { "id": 73, "phrase": "Good game" },
+        { "id": 74, "phrase": "Good game, well played" },
+        {
+          "id": 75,
+          "phrase": "(All) Good game",
+          "note": "Sent to all chat; triggers the forfeit option in a private lobby."
+        },
+        {
+          "id": 76,
+          "phrase": "(All) Good game, well played",
+          "note": "Sent to all chat; triggers the forfeit option in a private lobby."
+        },
+        { "id": 79, "phrase": "Space created" },
+        { "id": 80, "phrase": "Whoops" }
+      ]
+    }
+  ]
+}

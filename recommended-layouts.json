@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "source": "chat-wheel-items.json",
+  "scope": "free standard phrases only",
+  "slotNote": "槽位 N 对应控制台变量 chat_wheel_phrase_N：0-7 为主轮盘，8-15 为副轮盘。方向为常见径向推断，请进入游戏内 设置-聊天 界面逐一确认实际方位后再微调。",
+  "directionMapping": "inferred",
+  "altClickPings": [
+    { "key": "roshan", "label": "肉山", "how": "长按 Alt + 左键点击肉山/相关图标，发送计时提示" },
+    { "key": "aghanims_shard", "label": "魔晶", "how": "长按 Alt + 左键点击魔晶相关图标，发送购买/状态提示" },
+    { "key": "fortify", "label": "开启塔防", "how": "长按 Alt + 左键点击塔防（Glyph）按钮，发送冷却提示" },
+    { "key": "buyback", "label": "买活", "how": "长按 Alt + 左键点击买活相关按钮，发送买活状态提示" }
+  ],
+  "designFactors": [
+    { "key": "response", "name": "快速响应", "desc": "接队友的呼叫：支援、跟上、叫停。" },
+    { "key": "urgent", "name": "紧急提示", "desc": "miss、来袭、求助、撤退等需要立刻反应的信号。" },
+    { "key": "cohesion", "name": "拧绳", "desc": "凝聚队伍、稳心态：集结、鼓励、认错、别放弃。" },
+    { "key": "engage", "name": "开团进攻", "desc": "发起或确认进攻时机。" },
+    { "key": "vision", "name": "视野反隐", "desc": "要眼、要反隐等地图信息请求。" },
+    { "key": "macro", "name": "宏观节奏", "desc": "开雾、集结等改变局势的战术指令；肉山等改由 Alt+左键提示。" }
+  ],
+  "wheels": {
+    "wheel1": {
+      "name": "主轮盘",
+      "principle": "战场轮：只放战斗中要立刻反应或回应的信号。正方向按语义锚点分配：上=注意，下=停止，左=情报，右=回应。",
+      "coverage": { "urgent": 5, "response": 2, "engage": 1 },
+      "slots": [
+        {
+          "slot": 0,
+          "direction": "top",
+          "id": 1,
+          "phrase": "Careful!",
+          "tags": ["urgent"],
+          "reason": "最需要全队注意的警示"
+        },
+        {
+          "slot": 1,
+          "direction": "upper-right",
+          "id": 31,
+          "phrase": "Enemy incoming!",
+          "tags": ["urgent"],
+          "reason": "敌方动向预警"
+        },
+        {
+          "slot": 2,
+          "direction": "right",
+          "id": 21,
+          "phrase": "On my way",
+          "tags": ["response"],
+          "reason": "回应队友支援呼叫"
+        },
+        {
+          "slot": 3,
+          "direction": "lower-right",
+          "id": 12,
+          "phrase": "Go!",
+          "tags": ["engage"],
+          "reason": "发起或确认进攻"
+        },
+        {
+          "slot": 4,
+          "direction": "bottom",
+          "id": 2,
+          "phrase": "Get Back!",
+          "tags": ["urgent"],
+          "reason": "停止/撤退指令"
+        },
+        {
+          "slot": 5,
+          "direction": "lower-left",
+          "id": 55,
+          "phrase": "Wait",
+          "tags": ["response"],
+          "reason": "开团前叫停，等关键技能"
+        },
+        {
+          "slot": 6,
+          "direction": "left",
+          "id": 8,
+          "phrase": "Missing!",
+          "tags": ["urgent"],
+          "reason": "自动带分路的 miss，触发语音"
+        },
+        {
+          "slot": 7,
+          "direction": "upper-left",
+          "id": 5,
+          "phrase": "Help!",
+          "tags": ["urgent"],
+          "reason": "被抓住时的求助"
+        }
+      ]
+    },
+    "wheel2": {
+      "name": "副轮盘",
+      "principle": "决策与拧绳轮：集结、同意/拒绝、视野、鼓励与认错。肉山、魔晶、塔防、买活改用 Alt+左键系统提示，不占轮盘。",
+      "coverage": { "cohesion": 4, "macro": 2, "vision": 2, "response": 2 },
+      "slots": [
+        {
+          "slot": 0,
+          "direction": "top",
+          "id": 15,
+          "phrase": "Group up",
+          "tags": ["macro", "cohesion"],
+          "reason": "拧绳第一指令，集结全队"
+        },
+        {
+          "slot": 1,
+          "direction": "upper-right",
+          "id": 59,
+          "phrase": "Let's smoke gank!",
+          "tags": ["macro"],
+          "reason": "开雾进攻，便于发起"
+        },
+        {
+          "slot": 2,
+          "direction": "right",
+          "id": 0,
+          "phrase": "Okay.",
+          "tags": ["response"],
+          "reason": "同意/收到计划，与拒绝同轮盘成对"
+        },
+        {
+          "slot": 3,
+          "direction": "lower-right",
+          "id": 7,
+          "phrase": "Well played!",
+          "tags": ["cohesion"],
+          "reason": "打好团后的正反馈"
+        },
+        {
+          "slot": 4,
+          "direction": "bottom",
+          "id": 231,
+          "phrase": "Negative",
+          "tags": ["response", "cohesion"],
+          "reason": "拒绝/别打，共识类叫停"
+        },
+        {
+          "slot": 5,
+          "direction": "lower-left",
+          "id": 41,
+          "phrase": "We need detection",
+          "tags": ["vision"],
+          "reason": "对面有隐身时的反隐请求"
+        },
+        {
+          "slot": 6,
+          "direction": "left",
+          "id": 3,
+          "phrase": "We need wards.",
+          "tags": ["vision"],
+          "reason": "最常用的视野请求"
+        },
+        {
+          "slot": 7,
+          "direction": "upper-left",
+          "id": 68,
+          "phrase": "My bad",
+          "tags": ["cohesion"],
+          "reason": "主动认错，压低冲突"
+        }
+      ]
+    }
+  }
+}

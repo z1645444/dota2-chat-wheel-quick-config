@@ -1,0 +1,88 @@
+category_id,category,category_zh,phrase_id,phrase,note,legacy
+positioning,Positioning,走位,1,Careful!,,FALSE
+positioning,Positioning,走位,2,Get Back!,,FALSE
+positioning,Positioning,走位,4,Stun now!,,FALSE
+positioning,Positioning,走位,6,Push now,,FALSE
+positioning,Positioning,走位,12,Go!,,FALSE
+positioning,Positioning,走位,13,Initiate!,,FALSE
+positioning,Positioning,走位,14,Follow me,,FALSE
+positioning,Positioning,走位,15,Group up,,FALSE
+positioning,Positioning,走位,16,Spread out,,FALSE
+positioning,Positioning,走位,17,Split up and farm,,FALSE
+positioning,Positioning,走位,18,Attack now!,,FALSE
+positioning,Positioning,走位,19,Be right back,,FALSE
+positioning,Positioning,走位,20,Dive!,,FALSE
+positioning,Positioning,走位,21,On my way,,FALSE
+positioning,Positioning,走位,22,Get ready,,FALSE
+positioning,Positioning,走位,23,Bait,,FALSE
+status,Status,状态,5,Help!,,FALSE
+status,Status,状态,24,Heal,,FALSE
+status,Status,状态,25,Mana,,FALSE
+status,Status,状态,26,Out of mana,,FALSE
+status,Status,状态,27,Skills on cooldown,,FALSE
+status,Status,状态,28,Ultimate ready,,FALSE
+enemy,Enemy,敌人,8,Missing!,Message adapts to the lane you are in; triggers a hero voice line.,FALSE
+enemy,Enemy,敌人,9,Missing top!,Lane-specific variant; does not trigger a hero voice line.,FALSE
+enemy,Enemy,敌人,10,Missing mid!,Lane-specific variant; does not trigger a hero voice line.,FALSE
+enemy,Enemy,敌人,11,Missing bottom!,Lane-specific variant; does not trigger a hero voice line.,FALSE
+enemy,Enemy,敌人,29,Enemy returned,,FALSE
+enemy,Enemy,敌人,30,All enemy heroes missing!,,FALSE
+enemy,Enemy,敌人,31,Enemy incoming!,,FALSE
+enemy,Enemy,敌人,32,Invisible enemy nearby!,,FALSE
+enemy,Enemy,敌人,33,Enemy has rune,,FALSE
+enemy,Enemy,敌人,78,I'm retreating,,FALSE
+lane,Lane,分路,34,Split push,,FALSE
+lane,Lane,分路,35,Coming to gank,,FALSE
+lane,Lane,分路,36,Requesting a gank,,FALSE
+lane,Lane,分路,37,Fight under the tower,,FALSE
+lane,Lane,分路,38,Deny the tower!,,FALSE
+lane,Lane,分路,81,"Destroy the tower, then get back",,FALSE
+lane,Lane,分路,82,"Destroy the barracks, then get back",,FALSE
+items,Items,装备,3,We need wards.,,FALSE
+items,Items,装备,39,Buy a courier please,Legacy phrase; no longer functional.,TRUE
+items,Items,装备,40,Can anyone upgrade the courier?,Legacy phrase; no longer functional.,TRUE
+items,Items,装备,41,We need detection,,FALSE
+items,Items,装备,42,They have detection,,FALSE
+items,Items,装备,43,Buy a Town Portal Scroll,,FALSE
+items,Items,装备,44,Re-use courier,Legacy phrase; no longer functional.,TRUE
+items,Items,装备,45,Deward please,,FALSE
+items,Items,装备,46,Building Mekansm,,FALSE
+items,Items,装备,47,Building Pipe of Insight,,FALSE
+items,Items,装备,59,Let's smoke gank!,,FALSE
+items,Items,装备,77,What should I buy?,,FALSE
+items,Items,装备,83,Ward the bottom rune,,FALSE
+items,Items,装备,84,Ward the top rune,,FALSE
+neutrals,Neutrals,野怪,48,Stack and pull please,,FALSE
+neutrals,Neutrals,野怪,49,Pull creeps please,,FALSE
+neutrals,Neutrals,野怪,50,Pulling creeps,,FALSE
+neutrals,Neutrals,野怪,51,Stack neutrals,,FALSE
+neutrals,Neutrals,野怪,52,Jungling,,FALSE
+neutrals,Neutrals,野怪,53,Roshan,,FALSE
+misc,Misc,其他,0,Okay.,,FALSE
+misc,Misc,其他,54,Affirmative,,FALSE
+misc,Misc,其他,231,Negative,,FALSE
+misc,Misc,其他,55,Wait,,FALSE
+misc,Misc,其他,232,Not Yet,,FALSE
+misc,Misc,其他,56,Pause please!,,FALSE
+misc,Misc,其他,57,Current Game Time,Dynamic message; also available via Alt+click on the game clock.,FALSE
+misc,Misc,其他,58,Check runes please,,FALSE
+misc,Misc,其他,85,Zeus Ult Now!,,FALSE
+misc,Misc,其他,111,Day/Night Cycle,"Menu label; outputs ""It is currently Daytime/Night (MM:SS remaining)"". Also available via Ctrl+Alt+click on the game clock.",FALSE
+flavor,Flavor,想法,7,Well played!,,FALSE
+flavor,Flavor,想法,60,"Good luck, have fun",,FALSE
+flavor,Flavor,想法,61,Nice,,FALSE
+flavor,Flavor,想法,62,Thanks!,Triggers hero voice lines.,FALSE
+flavor,Flavor,想法,63,Sorry,,FALSE
+flavor,Flavor,想法,64,Don't give up!,,FALSE
+flavor,Flavor,想法,65,That just happened,,FALSE
+flavor,Flavor,想法,66,Game is hard,,FALSE
+flavor,Flavor,想法,67,New meta,,FALSE
+flavor,Flavor,想法,68,My bad,,FALSE
+flavor,Flavor,想法,69,I immediately regret my decision,,FALSE
+flavor,Flavor,想法,70,"Relax, you're doing fine",,FALSE
+flavor,Flavor,想法,73,Good game,,FALSE
+flavor,Flavor,想法,74,"Good game, well played",,FALSE
+flavor,Flavor,想法,75,(All) Good game,Sent to all chat; triggers the forfeit option in a private lobby.,FALSE
+flavor,Flavor,想法,76,"(All) Good game, well played",Sent to all chat; triggers the forfeit option in a private lobby.,FALSE
+flavor,Flavor,想法,79,Space created,,FALSE
+flavor,Flavor,想法,80,Whoops,,FALSE
