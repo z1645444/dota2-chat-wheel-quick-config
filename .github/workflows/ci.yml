@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Test & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Check formatting & Go vet
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+
+      - name: Run Go tests with race detector
+        run: go test -race -count=1 ./...
+
+      - name: Verify cross-platform internal packages
+        run: |
+          GOOS=windows GOARCH=amd64 go build ./internal/...
+          GOOS=linux GOARCH=amd64 go build ./internal/...
+
+      - name: Install & test frontend
+        working-directory: frontend
+        run: |
+          pnpm install --frozen-lockfile
+          node --experimental-strip-types --test src/phrases.test.ts
+          pnpm exec tsc --noEmit
+          pnpm run build
+
+  build-check:
+    name: Build (${{ matrix.os }})
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            platform: linux/amd64
+            tags: -tags webkit2_41
+          - os: windows-latest
+            platform: windows/amd64
+            tags: ""
+          - os: macos-latest
+            platform: darwin/arm64
+            tags: ""
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install Linux WebKitGTK dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Wails binary
+        shell: bash
+        run: |
+          "$(go env GOPATH)/bin/wails" build -clean -platform ${{ matrix.platform }} ${{ matrix.tags }} -ldflags "-s -w"

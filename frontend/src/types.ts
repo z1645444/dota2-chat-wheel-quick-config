@@ -53,6 +53,7 @@ export interface SteamEnv {
 }
 
 export interface BootstrapData {
+  version: string
   categories: Category[]
   directions: string[]
   altClickPings: AltClickPing[]

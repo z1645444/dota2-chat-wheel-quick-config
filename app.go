@@ -25,6 +25,9 @@ const (
 	maxImportBytes = 1 << 20
 )
 
+// appVersion is overridden at release build time via -ldflags "-X main.appVersion=...".
+var appVersion = "0.1.0"
+
 // ErrDotaRunning is returned (as its message) when a write is attempted while
 // Dota 2 is running: the game rewrites its convars on exit and would discard
 // the edit.
@@ -48,6 +51,7 @@ type App struct {
 }
 
 type BootstrapData struct {
+	Version       string                 `json:"version"`
 	Categories    []catalog.Category     `json:"categories"`
 	Directions    []string               `json:"directions"`
 	AltClickPings []catalog.AltClickPing `json:"altClickPings"`
@@ -177,6 +181,7 @@ func (a *App) Bootstrap() (*BootstrapData, error) {
 		return nil, err
 	}
 	return &BootstrapData{
+		Version:       appVersion,
 		Categories:    a.catalog.Categories,
 		Directions:    catalog.Directions[:],
 		AltClickPings: a.recommended.AltClickPings,

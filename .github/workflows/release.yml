@@ -1,0 +1,159 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version without v prefix (defaults to wails.json productVersion)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  resolve-version:
+    name: Resolve & Verify Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      tag: ${{ steps.ver.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: ver
+        shell: bash
+        run: |
+          WAILS_VER=$(python3 -c "import json; print(json.load(open('wails.json'))['info']['productVersion'])")
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            VER="${TAG#v}"
+            if [[ "${VER}" != "${WAILS_VER}" ]]; then
+              echo "Tag version (${VER}) does not match wails.json productVersion (${WAILS_VER})" >&2
+              exit 1
+            fi
+          else
+            VER="${{ github.event.inputs.version }}"
+            if [[ -z "${VER}" ]]; then
+              VER="${WAILS_VER}"
+            fi
+            TAG="v${VER}"
+          fi
+          echo "version=${VER}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Resolved release version: ${VER} (tag: ${TAG})"
+
+  build:
+    name: Build (${{ matrix.artifact }})
+    needs: resolve-version
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows/amd64
+            tags: ""
+            artifact: windows-amd64
+          - os: ubuntu-22.04
+            platform: linux/amd64
+            tags: -tags webkit2_41
+            artifact: linux-amd64
+          - os: macos-latest
+            platform: darwin/arm64
+            tags: ""
+            artifact: macos-arm64
+          - os: macos-latest
+            platform: darwin/amd64
+            tags: ""
+            artifact: macos-amd64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install Linux WebKitGTK dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+
+      - name: Install Wails CLI
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.1
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Build release artifact
+        shell: bash
+        run: |
+          VER="${{ needs.resolve-version.outputs.version }}"
+          TAG="${{ needs.resolve-version.outputs.tag }}"
+          "$(go env GOPATH)/bin/wails" build -clean -platform ${{ matrix.platform }} ${{ matrix.tags }} -ldflags "-s -w -X main.appVersion=${VER}"
+          mkdir -p dist
+          case "${{ matrix.artifact }}" in
+            windows-amd64)
+              cp "build/bin/dota2-chat-wheel-quick-config.exe" "dist/dota2-chat-wheel-quick-config-${TAG}-windows-amd64.exe"
+              ;;
+            linux-amd64)
+              cp "build/bin/dota2-chat-wheel-quick-config" "dist/dota2-chat-wheel-quick-config-${TAG}-linux-amd64"
+              chmod +x "dist/dota2-chat-wheel-quick-config-${TAG}-linux-amd64"
+              ;;
+            macos-arm64|macos-amd64)
+              ditto -c -k --sequesterRsrc --keepParent \
+                "build/bin/dota2-chat-wheel-quick-config.app" \
+                "dist/dota2-chat-wheel-quick-config-${TAG}-${{ matrix.artifact }}.zip"
+              ;;
+          esac
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.artifact }}
+          path: dist/*
+
+  publish:
+    name: Publish GitHub Release
+    needs: [resolve-version, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        working-directory: artifacts
+        run: sha256sum * > SHA256SUMS.txt
+
+      - name: Attest Build Provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: 'artifacts/dota2-chat-wheel-quick-config-*'
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.resolve-version.outputs.tag }}
+          name: Dota 2 Chat Wheel Config ${{ needs.resolve-version.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            artifacts/dota2-chat-wheel-quick-config-*
+            artifacts/SHA256SUMS.txt

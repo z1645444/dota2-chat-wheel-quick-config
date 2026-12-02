@@ -413,6 +413,7 @@ function App({ onLocale }: { onLocale: (l: Locale) => void }) {
         <span className="muted small" aria-live="polite">
           {toast?.msg || t('footer.trust')}
         </span>
+        <span className="muted small mono">v{boot.version}</span>
       </footer>
 
       {dialog?.kind === 'apply' && (

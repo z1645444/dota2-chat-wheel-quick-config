@@ -284,6 +284,7 @@ export namespace main {
 		}
 	}
 	export class BootstrapData {
+	    version: string;
 	    categories: catalog.Category[];
 	    directions: string[];
 	    altClickPings: catalog.AltClickPing[];
@@ -297,6 +298,7 @@ export namespace main {
 	
 	    constructor(source: any = {}) {
 	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.version = source["version"];
 	        this.categories = this.convertValues(source["categories"], catalog.Category);
 	        this.directions = source["directions"];
 	        this.altClickPings = this.convertValues(source["altClickPings"], catalog.AltClickPing);
