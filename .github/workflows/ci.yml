@@ -27,6 +27,14 @@ jobs:
           cache: pnpm
           cache-dependency-path: frontend/pnpm-lock.yaml
 
+      - name: Install & test frontend
+        working-directory: frontend
+        run: |
+          pnpm install --frozen-lockfile
+          node --experimental-strip-types --test src/phrases.test.ts
+          pnpm exec tsc --noEmit
+          pnpm run build
+
       - name: Check formatting & Go vet
         run: |
           test -z "$(gofmt -l .)"
@@ -39,14 +47,6 @@ jobs:
         run: |
           GOOS=windows GOARCH=amd64 go build ./internal/...
           GOOS=linux GOARCH=amd64 go build ./internal/...
-
-      - name: Install & test frontend
-        working-directory: frontend
-        run: |
-          pnpm install --frozen-lockfile
-          node --experimental-strip-types --test src/phrases.test.ts
-          pnpm exec tsc --noEmit
-          pnpm run build
 
   build-check:
     name: Build (${{ matrix.os }})
