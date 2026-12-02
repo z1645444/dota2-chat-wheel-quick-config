@@ -10,6 +10,7 @@ on:
         description: 'Release version without v prefix (defaults to wails.json productVersion)'
         required: false
         default: ''
+        type: string
 
 permissions:
   contents: write
